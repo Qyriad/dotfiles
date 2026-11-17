@@ -363,7 +363,7 @@
 		#jj-fzf
 		qyriad.unfuck-seat
 		qyriad.color-journal
-		#qyriad.glances
+		qyriad.glances
 		footswitch
 		syncplay
 		gpu-screen-recorder-gtk

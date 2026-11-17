@@ -251,17 +251,20 @@ in lib.makeScope qpkgs.newScope (self: {
 	#});
 	#unpackDrvSrc = drv: self.unpackSource { inherit (drv.src) url; };
 
-	glances = pkgs.glances.overridePythonAttrs (prev: {
+	glances = (pkgs.glances.override {
+		python3Packages = pkgs.python3Packages.overrideScope (final: prev: {
+			# Optional dependency that was marked as insecure.
+			python-jose = null;
+		});
+	}).overrideAttrs (final: prev: {
 		# It's trying to run some network tests and I don't feel like dealing with that rn.
 		dontUsePytestCheck = true;
 		propagatedBuildInputs = with pkgs.python3Packages; (prev.propagatedBuildInputs or [ ]) ++ [
 			nvidia-ml-py
-			# Nixpkgs broke it
-			#pysmart
+			pysmart
 			zeroconf
 		] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-			# Nixpkgs broke batinfo.
-			#batinfo
+			batinfo
 			wifi
 		];
 	});
