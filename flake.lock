@@ -421,11 +421,11 @@
     "qyriad-nur": {
       "flake": false,
       "locked": {
-        "lastModified": 1794671073,
-        "narHash": "sha256-Tu0Ef53im3We88dMZfb/kFpOBtju0l+tI/MetRzSjYk=",
+        "lastModified": 1795347726,
+        "narHash": "sha256-xVzW+itQEDEA15xV/7qM2VUmGGFIAtgsCidtSvAirnY=",
         "owner": "Qyriad",
         "repo": "nur-packages",
-        "rev": "0404cfd13e11874653cc606ce249713b42413816",
+        "rev": "51711560990b2214da8104ec22029dbdf9f4a774",
         "type": "github"
       },
       "original": {
