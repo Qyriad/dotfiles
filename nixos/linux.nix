@@ -4,6 +4,7 @@
 	imports = [
 		./modules/tailscale-ext.nix
 		./modules/passthru-misc.nix
+		./modules/avahi2dns.nix
 	];
 
 	# Bootloader.
@@ -88,11 +89,6 @@
 	services.geoclue2.enable = true;
 
 	services.resolved.enable = true;
-	#services.resolved.settings.Resolve = {
-	#	MulticastDNS = "yes";
-	#	Cache = "no-negative";
-	#};
-		#FallbackDNS=192.168.50.1 86.54.11.100 1.1.1.1 8.8.8.8
 	networking.networkmanager.enable = true;
 	networking.networkmanager.dns = "systemd-resolved";
 	# Automatically enabled by enabling NetworkManager.
@@ -100,31 +96,44 @@
 	networking.modemmanager.enable = false;
 
 	services.resolved.settings.Resolve = {
-		LLMNR = "no";
-		#MulticastDNS = "resolve";
-		MulticastDNS = "yes";
+		#LLMNR = "no";
+		MulticastDNS = "no";
 		ResolveUnicastSingleLabel = "yes";
 		Cache = "no-negative";
+		CacheFromLocalhost = "yes";
+		#StaleRetentionSec = "900";
 	};
 
-	# Firewall for systemd-resolved.
-	networking.firewall = {
-		allowedTCPPorts = [ 5353 5355 ];
-		allowedUDPPorts = [ 5353 5355 ];
+	## Firewall for mDNS.
+	#networking.firewall = {
+	#	allowedTCPPorts = [ 5353 5355 ];
+	#	allowedUDPPorts = [ 5353 5355 ];
+	#};
+
+	services.avahi2dns = {
+		enable = config.services.avahi.enable;
+		package = pkgs.qpkgs.avahi2dns;
+		port = 5354;
+		address = "127.0.0.1";
+		enableResolvedDelegate = true;
 	};
 
 	services.avahi = {
-		enable = lib.mkForce false;
+		enable = true;
 		openFirewall = true;
-		# We'll use avahi for *publish*, but systemd-resolved for resolve.
+		# We use avahi for mDNS, but proxy it through systemd-resolved,
+		# instead of via nss hosts.
 		nssmdns4 = false;
 		nssmdns6 = false;
 		settings = {
-			publish.enable = true;
-			publish.addresses = true;
-			publish.domain = true;
-			publish.hinfo = true;
-			reflector.enable-reflector = true;
+			server.disallow-other-stacks = true;
+			publish = {
+				disable-publishing = false;
+				publish-addresses = true;
+				publish-workstation = true;
+				publish-hinfo = true;
+			};
+			reflector.enable-reflector = false;
 		};
 	};
 
