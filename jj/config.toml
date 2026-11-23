@@ -190,14 +190,24 @@ if(commit.root(),
 	++ " (" ++ format_timestamp_combined(signature.timestamp()) ++ ")"
 '''
 
+# Shows Change ID primarily, and then the Commit ID after it without a label.
+'qformat_change_and_commit_id(commit)' = '''
+	separate("\t",
+		"Change ID: " ++ qformat_id(commit.change_id()),
+		qformat_id(commit.commit_id()),
+	)
+'''
+
 qlog = '''
 	concat(
-		"Commit ID: " ++ qformat_id(commit_id) ++ "\n",
-		"Change ID: " ++ qformat_id(change_id) ++ "\n",
+		qformat_change_and_commit_id(self),
+		"\n",
 		surround("Bookmarks: ", "\n", separate(" ", local_bookmarks, remote_bookmarks)),
 		surround("Tags     : ", "\n", tags),
 		"Author:    " ++ format_detailed_signature(author) ++ "\n",
-		"Committer: " ++ format_detailed_signature(committer)  ++ "\n",
+		if(stringify(format_detailed_signature(author)) != stringify(format_detailed_signature(committer)),
+			"Committer: " ++ format_detailed_signature(committer)  ++ "\n",
+		),
 		if(config("ui.show-cryptographic-signatures").as_boolean(),
 			"Signature: " ++ format_detailed_cryptographic_signature(signature) ++ "\n"
 		),
@@ -206,7 +216,7 @@ qlog = '''
 			if(description,
 				description.trim_end(),
 				label(if(empty, "empty"), description_placeholder)
-			) ++ "\n"
+			) ++ "\n",
 		),
 		"\n",
 		indent("  ", diff.stat()),
