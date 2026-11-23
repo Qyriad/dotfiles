@@ -22,5 +22,13 @@ in
 			type = t.str;
 			default = firstNonEmpty;
 		};
+
+		passthru = lib.mkOption {
+			visible = false;
+			description = lib.dedent ''
+				This attribute will be exported as a system attribute.
+				You can put whatever you want here.
+			'';
+		};
 	};
 }
