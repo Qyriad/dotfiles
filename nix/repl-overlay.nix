@@ -25,6 +25,7 @@ self = rec {
 	nixpkgs-staging = getFlake "github:NixOS/nixpkgs/staging";
 	fenix = getFlake "github:nix-community/fenix";
 	crane = getFlake "github:ipetkov/crane";
+	naersk = getFlake "github:naersk";
 	oxalica-rust = getFlake "github:oxalica/rust-overlay";
 	flake-utils = getFlake "github:numtide/flake-utils";
 	qyriad-nur = getFlake "github:Qyriad/nur-packages";
