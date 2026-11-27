@@ -5,6 +5,7 @@
 	wrapBintoolsWith,
 	runCommandMinimal,
 	rustc,
+	tree-sitter,
 	lndir,
 }: runCommandMinimal "llvm-keg" {
 
@@ -26,6 +27,8 @@
 	rustc = rustc.out;
 	rustcMan = rustc.man;
 
+	treesitter = tree-sitter;
+
 	meta.description = "llvm tools not in /bin";
 } <| lib.dedent ''
 	mkdir -p "$out/opt/llvm"
@@ -41,4 +44,6 @@
 
 	lndir -silent "$rustc" "$out/opt/llvm"
 	lndir -silent "$rustcMan" "$out/opt/llvm"
+
+	lndir -silent "$treesitter" "$out/opt/llvm"
 ''
