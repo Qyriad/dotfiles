@@ -71,8 +71,8 @@ in {
 		separateDebugInfo = false;
 		dontStrip = true;
 		patches = prev.patches or [ ] ++ [
-			./pkgs/lix-print-cgroup-drvs.patch
-			./pkgs/lix-act-export-references.patch
+			#./pkgs/lix-print-cgroup-drvs.patch
+			#./pkgs/lix-act-export-references.patch
 		];
 	});
 
