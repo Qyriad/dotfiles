@@ -435,6 +435,8 @@
 		lazyjournal
 		gping
 		procs
+		# Best "list ports"-like utility we've found so far.
+		lls
 		choose
 		daemontools
 		systemfd
