@@ -67,6 +67,7 @@ in
 				pkgs.qpkgs.toneboosters-plugins
 				zrythm
 				kmidimon
+				kmetronome
 				# librnnoise_ladspa.so isn't included in outputsToInstall by default.
 				(rnnoise-plugin |> lib.meta.addMetaAttrs {
 					outputsToInstall = [ "out" "ladspa" "lv2" "lxvst" "vst3" ];
