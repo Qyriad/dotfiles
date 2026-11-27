@@ -75,7 +75,8 @@
 			flake = false;
 		};
 		yabridge-source = {
-			url = "github:robbert-vdh/yabridge";
+			# TODO: update this eventually.
+			url = "github:robbert-vdh/yabridge/f1fc21e668e18a324915010912700727c8626619";
 			flake = false;
 		};
 		disko = {
