@@ -216,6 +216,7 @@
 		plugdev = { };
 		video = { };
 		cdrom = { };
+		netdev = { };
 	};
 
 	documentation = {
