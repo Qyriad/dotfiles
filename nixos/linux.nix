@@ -129,6 +129,7 @@
 			server.disallow-other-stacks = true;
 			publish = {
 				disable-publishing = false;
+				disable-user-service-publishing = false;
 				publish-addresses = true;
 				publish-workstation = true;
 				publish-hinfo = true;
