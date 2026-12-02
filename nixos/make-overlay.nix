@@ -186,7 +186,9 @@ in {
 
 	# FIXME: this is a pretty weird way of overriding the final OBS...
 	wrapOBS = pkgsPrev.wrapOBS.override {
-		obs-studio = pkgsFinal.qpkgs.obs-studio-unwrapped;
+		# We broke unwrapped OBS.
+		#obs-studio = pkgsFinal.qpkgs.obs-studio-unwrapped;
+		obs-studio = pkgsFinal.obs-studio;
 	};
 
 	# Our license only covers Bitwig 5.2.7.
