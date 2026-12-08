@@ -183,11 +183,11 @@
     "lix": {
       "flake": false,
       "locked": {
-        "lastModified": 1796137678,
-        "narHash": "sha256-ygO+NNgDeafKrdfR9ONvYI60gMzwyKR3m+JhKa2TUpE=",
+        "lastModified": 1796729466,
+        "narHash": "sha256-9LNqiqrR/PP4wYLZi64i/1V8pg9MV8lT0Z2cpRBLgas=",
         "ref": "refs/heads/main",
-        "rev": "011a292bda9a02d44433b0d85fd570453f865173",
-        "revCount": 19707,
+        "rev": "c958d3cca954ceb58c9023ae4a0bda1a25548f71",
+        "revCount": 19719,
         "type": "git",
         "url": "https://git.lix.systems/lix-project/lix"
       },
@@ -289,11 +289,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796097184,
-        "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
+        "lastModified": 1796591634,
+        "narHash": "sha256-IZQXVfDEH3uBVS77qbAltNd0Fjx832dkcCbbWFV4M3w=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
+        "rev": "47d60cdb05938286ffaa99a5a8bdb88fff23b983",
         "type": "github"
       },
       "original": {
@@ -341,11 +341,11 @@
     },
     "nixpkgs-26_05": {
       "locked": {
-        "lastModified": 1796171705,
-        "narHash": "sha256-I9pn9wdXH4dhwQGMhbLLtUeVp1t4Rh1Y9s1PMA6SPaY=",
+        "lastModified": 1796559641,
+        "narHash": "sha256-l2Bb4yDrKxCKSA+1riKxNOzsd3S3M8ev1OjyO5RS5pk=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "38ecf12a383071a988ae94e929e06447d74a34e4",
+        "rev": "04967369f959c95053d8a64d7b979bbdcc65e677",
         "type": "github"
       },
       "original": {
@@ -421,11 +421,11 @@
     "qyriad-nur": {
       "flake": false,
       "locked": {
-        "lastModified": 1795347726,
-        "narHash": "sha256-xVzW+itQEDEA15xV/7qM2VUmGGFIAtgsCidtSvAirnY=",
+        "lastModified": 1796043018,
+        "narHash": "sha256-YXgP9OMGcqxy2fD41+GFGsk97Z7V1C66hmoxzdfIcIE=",
         "owner": "Qyriad",
         "repo": "nur-packages",
-        "rev": "51711560990b2214da8104ec22029dbdf9f4a774",
+        "rev": "fe96b4dc29fab2076f465df0a04c59319959d73d",
         "type": "github"
       },
       "original": {
@@ -588,11 +588,11 @@
     "xonsh-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796299828,
-        "narHash": "sha256-35l1g3jw12Pb9+yxqCVyWdgYnLTDyt/o9U1wPIZ/ZmA=",
+        "lastModified": 1796717980,
+        "narHash": "sha256-4DCM5BzDuJtKvL+zIns8ZYedtEypOyAqES/TBZ6P5hE=",
         "owner": "xonsh",
         "repo": "xonsh",
-        "rev": "c374c8b07e719d07576164232dae7fb7b8349944",
+        "rev": "c34607cd1688954cf7c2fb6475e2fba8fb9716c3",
         "type": "github"
       },
       "original": {
