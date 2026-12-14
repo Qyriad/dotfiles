@@ -304,6 +304,19 @@
 	# Priority exactly 1 stronger than the default.
 	hardware.steam-hardware.enable = lib.mkForce false;
 
+	services.ayatana-indicators = {
+		enable = true;
+		packages = with pkgs; [
+			ayatana-indicator-bluetooth
+			ayatana-indicator-datetime
+			ayatana-indicator-display
+			ayatana-indicator-messages
+			ayatana-indicator-power
+			ayatana-indicator-session
+			ayatana-indicator-sound
+		];
+	};
+
 	# We don't want it by default but sometimes I do.
 	specialisation."nix-ld".configuration = { ... }: {
 		programs.nix-ld.enable = true;
