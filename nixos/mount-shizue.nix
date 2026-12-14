@@ -21,12 +21,12 @@
 	in {
 		"/media/shizue/media" = {
 			options = shizueOpts;
-			device = "//shizue.local/Media";
+			device = "//shizue.hound-chroma.ts.net/Media";
 			fsType = "cifs";
 		};
 		"/media/shizue/archive" = {
 			options = shizueOpts;
-			device = "//shizue.local/Archive";
+			device = "//shizue.hound-chroma.ts.net/Archive";
 			fsType = "cifs";
 		};
 	};
