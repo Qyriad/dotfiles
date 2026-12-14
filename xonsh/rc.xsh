@@ -188,6 +188,7 @@ aliases['lsod'] = 'eza -l --header --group --group-directories-first --classify 
 aliases['lsg'] = 'eza -l --header --group --group-directories-first --classify --binary --git --git-ignore'
 aliases['la'] = 'eza -l --header --group --group-directories-first --classify --binary --all --all'
 aliases['lsd'] = 'eza -l --header --group --group-directories-first --classify --binary --all --all --treat-dirs-as-files --extended --mounts --icons=always'
+aliases['lst'] = 'eza -l --header --group --group-directories-first --classify --binary --tree --ignore-glob=__pycache__ --ignore-glob=po --ignore-glob=locale'
 aliases['cp'] = 'cp -vi'
 aliases['mv'] = 'mv -vi'
 aliases['rm'] = 'rm -vI'
