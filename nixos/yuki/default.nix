@@ -80,6 +80,11 @@
 
 	system.mount-usr.enable = true;
 
+	services.displayManager.autoLogin = {
+		enable = true;
+		user = "qyriad";
+	};
+
 	systemd.user = {
 		services.speech-dispatcher.unitConfig = {
 			# Okay that breaks things.
