@@ -120,13 +120,12 @@ in
 				(config.networking.dhcpcd.enable or false)
 				(config.systemd.network.enable or false)
 			]);
-			description = "Add tunctl, bridge-utils, etc";
+			description = "Add tunctl, ethtool, etc";
 		};
 		default-packages = mkOption {
 			default = with pkgs; [
 				# iproute2 is already handled by NixOS.
 				tunctl
-				bridge-utils
 				ethtool
 			];
 			description = "The default set of packages. Place unwanted items in `remove-packages` to remove them.";
